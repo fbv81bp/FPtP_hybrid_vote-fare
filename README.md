@@ -1,6 +1,8 @@
-# Hybrid vote-fare to patch FPtP voting systems
+# FPtP B.U.G. fix
+## Ballot Unity Generator
 
-> *"Coordinate without a common ground, and leave the agreements to your representatives."*
+> *"Patch the bug. Keep the system.
+Unity without uniformity."*
 
 **A single HTML file that helps voters in First-Past-the-Post democracies coordinate tactically — without agreeing on anything except the method.**
 
