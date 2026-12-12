@@ -1,0 +1,1633 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>All for One · FPTP Coordination · v3.2</title><style>body{margin:0} [hidden]{display:none!important}
+/* Offline-safe: system fonts only — no external requests */
+
+#intro-view{
+  --ink: #1a1a1a;
+  --paper: #fafaf7;
+  --paper2: #f0efe8;
+  --accent: #c0392b;
+  --accent2: #2471a3;
+  --muted: #707070;
+  --rule: #ddd;
+  --green: #1e8449;
+}
+
+#intro-view *{ box-sizing: border-box; margin: 0; padding: 0; }
+#intro-view{ scroll-behavior: smooth; }
+
+#intro-view{
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+#intro-view .page{
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* HEADER */
+#intro-view header{
+  background: var(--ink);
+  color: var(--paper);
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+
+#intro-view .header-tag{
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #e8c547;
+  margin-bottom: 20px;
+}
+
+#intro-view header h1{
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+#intro-view header h1 em{
+  font-style: italic;
+  color: #e8c547;
+}
+
+#intro-view .motto{
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #aaa;
+  border-top: 1px solid #333;
+  padding-top: 18px;
+  margin-top: 4px;
+}
+
+/* META */
+#intro-view .meta{
+  display: flex;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+
+/* TOC */
+#intro-view .toc{
+  background: var(--paper2);
+  border-left: 3px solid var(--accent2);
+  padding: 20px 24px;
+  margin: 36px 0;
+  font-size: 0.92rem;
+}
+
+#intro-view .toc-title{
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+#intro-view .toc ol{
+  padding-left: 20px;
+  color: var(--accent2);
+  line-height: 2;
+}
+
+#intro-view .toc ol li a{
+  color: var(--accent2);
+  text-decoration: none;
+}
+
+#intro-view .toc ol li a:hover{
+  text-decoration: underline;
+}
+
+/* BODY TEXT */
+#intro-view .body-text{
+  padding: 40px 0 0;
+}
+
+#intro-view h2{
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 56px 0 20px;
+  padding-top: 40px;
+  border-top: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+#intro-view h2 .section-num{
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+
+#intro-view h3{
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 32px 0 10px;
+  color: var(--ink);
+}
+
+#intro-view p{
+  margin-bottom: 1.4em;
+  color: var(--ink);
+}
+
+/* EXAMPLE BOX */
+#intro-view .example{
+  margin: 32px 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#intro-view .example-header{
+  background: var(--paper2);
+  padding: 10px 18px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+
+#intro-view .example-body{
+  padding: 18px 20px;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+#intro-view .example-body p{ margin-bottom: 0.8em; }
+#intro-view .example-body p:last-child{ margin-bottom: 0; }
+
+/* VOTE TABLE */
+#intro-view .vote-table{
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.88rem;
+}
+
+#intro-view .vote-table th{
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+#intro-view .vote-table td{
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+#intro-view .vote-table tr.winner td{
+  background: #eafaf1;
+  color: var(--green);
+  font-weight: 600;
+}
+
+#intro-view .vote-table tr.loser td{
+  color: var(--muted);
+}
+
+#intro-view .vote-table .note{
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-style: italic;
+  padding: 6px 12px;
+  background: var(--paper2);
+}
+
+/* PULLQUOTE */
+#intro-view .pullquote{
+  margin: 36px 0;
+  padding: 24px 28px;
+  border-left: 4px solid var(--accent);
+  background: var(--paper2);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* HIGHLIGHT BOX */
+#intro-view .highlight{
+  margin: 32px 0;
+  padding: 20px 24px;
+  background: #eaf4fb;
+  border-left: 4px solid var(--accent2);
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+#intro-view .highlight strong{
+  color: var(--accent2);
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ALGO BOX */
+#intro-view .algo-box{
+  margin: 28px 0;
+  background: #1a1a1a;
+  color: #e8e8e8;
+  padding: 20px 24px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.8rem;
+  line-height: 1.9;
+  border-radius: 3px;
+}
+
+#intro-view .algo-box .c{ color: #6a6a8a; }
+#intro-view .algo-box .k{ color: #e8c547; }
+#intro-view .algo-box .v{ color: #4fc4a0; }
+
+/* PROPERTY LIST */
+#intro-view .prop-list{
+  margin: 28px 0;
+  list-style: none;
+  padding: 0;
+}
+
+#intro-view .prop-list li{
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0 14px;
+}
+
+#intro-view .prop-list li:first-child{ border-top: 1px solid var(--rule); }
+
+#intro-view .prop-icon{
+  font-size: 1.1rem;
+  padding-top: 2px;
+}
+
+#intro-view .prop-text strong{
+  display: block;
+  font-size: 0.97rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#intro-view .prop-text p{
+  font-size: 0.9rem;
+  color: #444;
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* CTA */
+#intro-view .cta{
+  margin: 64px 0 72px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 44px 32px;
+  text-align: center;
+  border-radius: 4px;
+}
+
+#intro-view .cta-tag{
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: #e8c547;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+#intro-view .cta h3{
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 600;
+  color: var(--paper);
+  margin-bottom: 14px;
+  border: none;
+  padding: 0;
+}
+
+#intro-view .cta p{
+  color: #aaa;
+  font-size: 0.92rem;
+  max-width: 420px;
+  margin: 0 auto 24px;
+}
+
+#intro-view .cta-btn{
+  display: inline-block;
+  padding: 13px 32px;
+  background: #e8c547;
+  color: var(--ink);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 400;
+  border-radius: 2px;
+  transition: opacity 0.2s;
+}
+
+#intro-view .cta-btn:hover{ opacity: 0.85; }
+
+@media (max-width: 560px) {
+  #intro-view{ font-size: 16px; }
+  #intro-view h2{ font-size: 1.4rem; }
+  #intro-view .pullquote{ font-size: 1rem; padding: 18px 20px; }
+  #intro-view .vote-table{ font-size: 0.82rem; }
+}
+
+  #tool-view{
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --border: #2a2a3a;
+    --accent: #e8c547;
+    --accent2: #4fc4a0;
+    --danger: #e05555;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --font-mono: "Courier New", Courier, monospace;
+  }
+
+  #tool-view *{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  #tool-view{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    min-height: 100vh;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  #tool-view header{
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  #tool-view header h1{
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  #tool-view header p{
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 4px;
+  }
+
+  #tool-view .section{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  #tool-view .section-title{
+    color: var(--accent2);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+
+  #tool-view label{
+    display: block;
+    color: var(--muted);
+    font-size: 0.72rem;
+    margin-bottom: 4px;
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  #tool-view input, #tool-view select{
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    padding: 8px 10px;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  #tool-view input:focus, #tool-view select:focus{
+    border-color: var(--accent);
+  }
+
+  #tool-view select option{
+    background: var(--surface);
+  }
+
+  #tool-view .candidate-row{
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+
+  #tool-view .candidate-row input.name-input{
+    flex: 3;
+    min-width: 0;
+  }
+
+  #tool-view .candidate-row input.pct-input{
+    flex: 1.2;
+    min-width: 0;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+  }
+
+  #tool-view .bucket-display{
+    flex: 0.9;
+    min-width: 0;
+    color: var(--accent2);
+    font-size: 0.72rem;
+    text-align: center;
+  }
+
+  #tool-view .candidate-row input.ballot-input{
+    flex: 1;
+    min-width: 0;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+  }
+
+  #tool-view .candidate-row button{
+    background: none;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    width: 32px;
+    height: 36px;
+    border-radius: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  #tool-view .col-heads{
+    display: flex;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  #tool-view .col-heads span{
+    color: var(--muted);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  #tool-view .btn{
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s;
+    margin-top: 8px;
+  }
+
+  #tool-view .btn:hover{
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  #tool-view .btn-secondary{
+    border-color: var(--accent2);
+    color: var(--accent2);
+    font-size: 0.75rem;
+  }
+
+  #tool-view .btn-secondary:hover{
+    background: var(--accent2);
+    color: var(--bg);
+  }
+
+  #tool-view .add-btn{
+    border-color: var(--border);
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 4px;
+  }
+
+  #tool-view .add-btn:hover{
+    background: var(--border);
+    color: var(--text);
+  }
+
+  #tool-view #result{
+    display: none;
+  }
+
+  #tool-view .error-box{
+    display: none;
+    border: 1px solid var(--danger);
+    background: rgba(224,85,85,0.08);
+    color: var(--danger);
+    border-radius: 3px;
+    padding: 10px 12px;
+    font-size: 0.75rem;
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+
+  #tool-view .winner-box{
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #tool-view .winner-box::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(232,197,71,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  #tool-view .winner-label{
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  #tool-view .winner-name{
+    color: var(--accent);
+    font-size: 1.6rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    word-break: break-word;
+  }
+
+  #tool-view .winner-hash{
+    color: var(--muted);
+    font-size: 0.62rem;
+    margin-top: 10px;
+    word-break: break-all;
+    letter-spacing: 0.03em;
+  }
+
+  #tool-view .fingerprint-box{
+    border: 1px solid var(--accent2);
+    border-radius: 4px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 16px;
+    background: rgba(79,196,160,0.05);
+  }
+
+  #tool-view .fingerprint-label{
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  #tool-view .fingerprint-value{
+    color: var(--accent2);
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 0.25em;
+  }
+
+  #tool-view .fingerprint-note{
+    color: var(--muted);
+    font-size: 0.65rem;
+    margin-top: 8px;
+    line-height: 1.7;
+  }
+
+  #tool-view .ranking-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+
+  #tool-view .ranking-table th{
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #tool-view .ranking-table td{
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(42,42,58,0.5);
+    vertical-align: middle;
+  }
+
+  #tool-view .ranking-table tr.winner td{
+    color: var(--accent);
+  }
+
+  #tool-view .rank-num{
+    color: var(--muted);
+    font-size: 0.7rem;
+    width: 24px;
+  }
+
+  #tool-view .hash-val{
+    color: var(--muted);
+    font-size: 0.6rem;
+    font-family: var(--font-mono);
+    word-break: break-all;
+  }
+
+  #tool-view .bar-wrap{
+    background: var(--border);
+    border-radius: 2px;
+    height: 4px;
+    width: 80px;
+    margin-top: 3px;
+  }
+
+  #tool-view .bar-fill{
+    background: var(--accent2);
+    border-radius: 2px;
+    height: 4px;
+    transition: width 0.6s ease;
+  }
+
+  #tool-view .winner .bar-fill{
+    background: var(--accent);
+  }
+
+  #tool-view .algo-info{
+    background: rgba(79,196,160,0.05);
+    border: 1px solid rgba(79,196,160,0.2);
+    border-radius: 3px;
+    padding: 12px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+    line-height: 1.8;
+  }
+
+  #tool-view .algo-info code{
+    color: var(--accent2);
+    font-size: 0.7rem;
+    word-break: break-all;
+  }
+
+  #tool-view .info-row{
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  #tool-view .tag{
+    display: inline-block;
+    background: rgba(232,197,71,0.1);
+    border: 1px solid rgba(232,197,71,0.3);
+    color: var(--accent);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    padding: 2px 6px;
+    border-radius: 2px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  #tool-view .disclaimer{
+    color: var(--muted);
+    font-size: 0.65rem;
+    line-height: 1.7;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 400px) {
+    #tool-view{ padding: 10px; font-size: 13px; }
+    #tool-view .winner-name{ font-size: 1.3rem; }
+    #tool-view .fingerprint-value{ font-size: 1.15rem; letter-spacing: 0.15em; }
+    #tool-view .bar-wrap{ width: 50px; }
+  }
+
+
+/* v3.2 — fragment navigation only; no JavaScript or history API required. */
+body { background: #fafaf7; }
+#tool { display: none; background: #0a0a0f; min-height: 100vh; }
+#tool:target { display: block; }
+#tool:target ~ #intro-view { display: none; }
+#intro-view { min-height: 100vh; }
+.compat-warning {
+  border: 1px solid #e05555;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  text-align: left;
+  line-height: 1.5;
+}
+#intro-view .compat-warning { background: #fff3e0; color: #6f210d; padding: 12px; margin: 16px auto 0; }
+#tool-view .compat-warning { background: #311a1a; color: #ffe5e5; padding: 12px; margin: 12px 0; }
+.js-ready .compat-warning { display: none; }
+#tool-view button:disabled { opacity: 0.5; cursor: not-allowed; }
+</style></head><body><div id="tool"><main id="tool-view"><a href="#introduction" style="display:block;color:var(--accent2);margin-bottom:12px">← Introduction</a>
+
+<header>
+  <h1>Decentralized Loaded Dice Coordination<span class="tag">v3.2</span></h1>
+  <p>The candidate coordination tool · Offline · Open</p>
+</header>
+<div class="compat-warning" role="status">JavaScript is disabled, blocked, or has not passed its self-test. The calculator requires JavaScript. Open this file in a full web browser with JavaScript enabled, rather than a file or attachment preview. If this message remains, the calculator is unavailable in this viewer.</div>
+
+<!-- INPUT -->
+<div class="section" id="input-section">
+  <div class="section-title">Constituency data</div>
+
+  <label>Constituency number (e.g. 101)</label>
+  <input type="number" id="korzetkod" placeholder="101" min="1">
+
+  <label>Seed value <span style="color:var(--muted);font-size:0.65rem">(main national stock index)</span></label>
+  <div style="display:flex;gap:8px;margin-top:4px;">
+    <input type="text" id="lotto" placeholder="e.g. 45124" style="flex:3">
+    <button class="btn btn-secondary" style="flex:1;margin-top:0;padding:8px 4px;font-size:0.65rem;" onclick="randomLotto()">Test</button>
+  </div>
+  <div class="algo-info" style="margin-top:8px;">
+    <strong style="color:var(--accent2)">Seed convention:</strong><br>
+    The opening value of your country's main stock index on the
+    <strong style="color:var(--text)">first trading day of the week before election day</strong>
+    (normally Monday; if that is a holiday, the next trading day).<br>
+    The value is <strong style="color:var(--text)">rounded to a whole number</strong> —
+    45123.78, 45 123,78 and 45124 all count as <code>45124</code>,
+    so small differences between published sources do not matter.<br>
+    Source: newspaper financial section · TV/radio market report · bank app.
+  </div>
+
+  <div style="margin-top:16px;">
+    <div class="section-title" style="margin-bottom:8px;">Candidates and weight</div>
+    <div class="algo-info">
+      Enter each candidate's estimated popularity in <code>%</code> — a previous
+      election result or any honest estimate. The tool snaps it to a coarse
+      logarithmic <strong style="color:var(--text)">weight bucket</strong>
+      (1 · 2 · 3 · 5 · 8 · 12 · 18 · 27 · 40 · 60), shown live next to the field.
+      The bucket is the number of "lottery tickets" in the hash draw.
+      Nearby estimates land in the same bucket, so small disagreements
+      between people do not change the result.<br>
+      <strong style="color:var(--text)">Ballot #</strong> is optional: only needed if the tool
+      reports that two names are identical after normalization. Use the candidates'
+      official position numbers on the ballot paper.
+    </div>
+
+    <div class="col-heads">
+      <span style="flex:3;">Candidate name</span>
+      <span style="flex:1.2;">Pop. %</span>
+      <span style="flex:0.9;text-align:center;">Wt.</span>
+      <span style="flex:1;">Ballot #</span>
+      <span style="width:32px;"></span>
+    </div>
+
+    <div id="candidates-list"></div>
+
+    <button class="btn add-btn" onclick="addCandidate()">+ Add candidate</button>
+  </div>
+
+  <div class="error-box" id="error-box"></div>
+
+  <button class="btn" id="calc-btn" disabled style="margin-top:20px;" onclick="calculate()">▶ Calculate</button>
+</div>
+
+<!-- RESULT -->
+<div class="section" id="result">
+  <div class="section-title">Result</div>
+
+  <div class="winner-box">
+    <div class="winner-label">Coordinated candidate — cast your vote for:</div>
+    <div class="winner-name" id="winner-name">—</div>
+    <div class="winner-hash" id="winner-hash"></div>
+  </div>
+
+  <div class="fingerprint-box">
+    <div class="fingerprint-label">Input fingerprint — compare with others</div>
+    <div class="fingerprint-value" id="fingerprint">—</div>
+    <div class="fingerprint-note">
+      This code is computed from everything you entered (constituency, candidates,
+      weights, seed). If a friend in the same constituency gets a different code,
+      one of you mistyped something — check your inputs together <em>before</em> election day.
+    </div>
+  </div>
+
+  <table class="ranking-table" id="ranking-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Candidate</th>
+        <th>Best hash</th>
+      </tr>
+    </thead>
+    <tbody id="ranking-body"></tbody>
+  </table>
+
+  <div style="margin-top:16px;">
+    <div class="section-title">Verification</div>
+    <div class="algo-info" id="verify-info"></div>
+  </div>
+
+  <button class="btn btn-secondary" style="margin-top:8px;" onclick="reset()">← Back / New calculation</button>
+
+  <div class="disclaimer">
+    This tool is for informational purposes only. No voter is obligated to follow its
+    suggestion — this is a coordination proposal that anyone can freely verify, accept,
+    or disregard.
+  </div>
+</div>
+
+
+
+</main></div><main id="intro-view"><span id="introduction" aria-hidden="true"></span>
+
+<header>
+  <div class="header-tag">The tool for democratic self-defence</div>
+  <h1>All for One<br><em>A voter coordination pact</em></h1>
+  <p class="motto">"You vote for my candidate, I vote for yours"</p>
+</header>
+
+<div class="page">
+
+  <div class="meta">
+    <span>Long read · ~10 min</span>
+    <span>Open source · Offline</span>
+    <span>Works on any phone</span>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">In this article</div>
+    <ol>
+      <li><a href="#continuity">The breakthrough: change without breaking anything</a></li>
+      <li><a href="#problem">The problem: how a minority governs a majority</a></li>
+      <li><a href="#division">Why the system is designed to divide us</a></li>
+      <li><a href="#solution">The idea: coordinating without agreeing on anything</a></li>
+      <li><a href="#how">How it works, step by step</a></li>
+      <li><a href="#properties">Eight reasons this is different from everything before it</a></li>
+      <li><a href="#deeper">The deeper picture: a self-correcting democratic tool</a></li>
+    </ol>
+  </div>
+
+  <div class="body-text">
+
+    <!-- 0. CONTINUITY — THE BREAKTHROUGH -->
+    <h2 id="continuity">
+      <span class="section-num">The Breakthrough</span>
+      Change without breaking anything
+    </h2>
+
+    <p>Before we get into how the system fails and how this tool fixes it, there's one thing worth saying clearly upfront — because it might be the most important thing on this page.</p>
+
+    <p>Throughout history, when people have found themselves living under a government that doesn't represent them, the paths available have all carried serious costs:</p>
+
+    <div class="example">
+      <div class="example-header">The usual options — and why they all have a catch</div>
+      <div class="example-body">
+        <p><strong>Street protests.</strong> Powerful for generating attention. But they can be dispersed, criminalised, and waited out. A government that controls the police and the courts can absorb years of protest. And when protesters get tired, the system declares victory.</p>
+        <p><strong>Boycotts.</strong> If enough people refuse to vote, it delegitimises the result — in theory. In practice, low turnout usually helps the party with the most loyal base. And governments rarely resign because people stayed home.</p>
+        <p><strong>Radical movements.</strong> History is full of cases where justified frustration with a rigged system turned into something far more dangerous. Violence hands power back to those who hold the police and the army. It also hands them a narrative: "see, the opposition are extremists."</p>
+        <p><strong>Emigration.</strong> Millions of people in countries with entrenched FPTP governments have simply left. The most energetic, educated, and frustrated citizens go elsewhere. The ratchet turns a little further.</p>
+      </div>
+    </div>
+
+    <p>What all of these have in common is that they operate <em>outside</em> the system — or against it. And that gives the system's defenders something to push back against. A protest can be broken up. A boycott can be ignored. A radical movement can be criminalised. Emigrants are gone.</p>
+
+    <div class="pullquote">
+      This tool does something none of those approaches do: it works entirely <em>inside</em> the existing rules. It uses the ballot box — the system's own mechanism — to correct the system's own distortion. There is nothing to ban. There is no one to arrest. There is no argument to make about legitimacy, because the legitimacy is unimpeachable: people are simply voting.
+    </div>
+
+    <p>This is what political scientists call <strong>constitutional continuity</strong> — change that happens through the system rather than against it. It's rare. Most meaningful political change in history has involved some kind of rupture: a revolution, a coup, a crisis, a war. Those ruptures are often necessary. But they are also unpredictable, costly, and frequently captured by forces that were not the original drivers of change.</p>
+
+    <p>A tool that produces the same outcome — the removal of an entrenched minority government — through a normal election, with normal votes, counted by normal officials, is genuinely unprecedented in its combination of properties. It is radical in its effect and conservative in its method. It asks nothing of voters except the one thing they already have the right to do: cast a ballot.</p>
+
+    <p>And if the new government eventually disappoints? The tool is still there. The next election comes. The same method applies. No rupture required — ever.</p>
+
+    <p>That's the breakthrough. Now let's understand why it's needed.</p>
+
+    <!-- 1. THE PROBLEM -->
+    <h2 id="problem">
+      <span class="section-num">Part 2</span>
+      The problem: how a minority governs a majority
+    </h2>
+
+    <p>Imagine you live in a neighbourhood of ten people. You're all trying to decide what to have for dinner. Seven of you want something different — pizza, sushi, pasta, Thai food. Three of you all want the same thing: burgers. Because the seven can't agree, the three win. Every time. And now the burger people get to decide where the restaurant is, what the opening hours are, and who gets a seat at the table.</p>
+
+    <p>This is, roughly, how First-Past-the-Post (FPTP) voting works. In each constituency, the candidate with the most votes wins — not a majority, just more than anyone else. When multiple opposition candidates split the vote between them, a ruling party candidate can win with 30, 35, or even 28% of the local vote. Multiply this across hundreds of constituencies, and you get a parliament — and a government — that does not reflect what most people actually want.</p>
+
+    <div class="example">
+      <div class="example-header">Example · A typical constituency result</div>
+      <div class="example-body">
+        <p>Let's say 100,000 people vote in a constituency. The result looks like this:</p>
+        <table class="vote-table">
+          <thead>
+            <tr><th>Candidate</th><th>Party</th><th>Votes</th><th>Share</th></tr>
+          </thead>
+          <tbody>
+            <tr class="winner">
+              <td>A. Smith</td><td>Ruling Party</td><td>32,000</td><td>32% ← WINS</td>
+            </tr>
+            <tr class="loser">
+              <td>B. Jones</td><td>Opposition 1</td><td>28,000</td><td>28%</td>
+            </tr>
+            <tr class="loser">
+              <td>C. Brown</td><td>Opposition 2</td><td>22,000</td><td>22%</td>
+            </tr>
+            <tr class="loser">
+              <td>D. Taylor</td><td>Opposition 3</td><td>18,000</td><td>18%</td>
+            </tr>
+            <tr>
+              <td colspan="4" class="note">68% voted against the winner — but the winner takes the seat.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Now imagine this happening in 200 constituencies across the country. The ruling party ends up with a comfortable parliamentary majority — despite the fact that two-thirds of voters opposed them almost everywhere.</p>
+      </div>
+    </div>
+
+    <p>This isn't a fringe scenario. It's the normal operation of FPTP systems. In Hungary in 2010, Fidesz won a two-thirds "supermajority" in parliament — enough to rewrite the constitution — with around 53% of the popular vote. In the UK, governments have routinely won landslide majorities with 35–40% of votes cast. In India, the BJP won an outright majority in 2014 with just 31% of the national vote.</p>
+
+    <p>The system was designed for a two-party world. In a multi-party democracy, it consistently produces governments that most voters did not choose.</p>
+
+    <!-- 2. DIVISION -->
+    <h2 id="division">
+      <span class="section-num">Part 3</span>
+      Why the system is designed to divide us
+    </h2>
+
+    <p>Here is something important that often gets missed: this isn't just a flaw in the system. For the people in power, it's a feature. And a rational government under FPTP quickly learns to exploit it.</p>
+
+    <p>Think about it from the ruling party's perspective. Their biggest threat is not a single strong opponent — it's a coordinated one. As long as the opposition remains split, the mathematics work in their favour. So the incentive is clear: <em>keep the opposition split</em>. And the most reliable way to keep people split is to make them angry at each other.</p>
+
+    <div class="pullquote">
+      The incentive to divide — to set communities against each other along lines of religion, class, region, or culture — is baked into the architecture of the electoral system itself. This isn't conspiracy. It's just how rational actors respond to the rules of the game.
+    </div>
+
+    <p>Culture wars, identity politics, "us vs them" rhetoric — these aren't just ugly side effects of modern politics. Under FPTP, they are <em>optimal strategy</em>. A ruling party that keeps 65% of voters furious at each other rather than at the government is doing exactly what the system rewards.</p>
+
+    <p>And then comes the second phase: once stable power is achieved, the rational move is to make it permanent. Redraw constituency boundaries to concentrate opposition votes into fewer seats. Tighten the rules for registering new parties. Reshape the media landscape. Adjust the courts. Each step is individually defensible, sometimes even banal — but together they form a ratchet that makes the next election slightly easier than the last.</p>
+
+    <div class="example">
+      <div class="example-header">Example · The Hungarian case</div>
+      <div class="example-body">
+        <p>In 2011, Hungary introduced a rule requiring any party that wanted to run a national list — and thus compete for proportional seats — to field candidates in at least 71 of the 106 individual constituencies. This sounds like a reasonable participation threshold. In practice, it was a trap.</p>
+        <p>To field candidates in 71 constituencies, each opposition party had to run their own candidates almost everywhere. But when multiple opposition parties all ran candidates in the same constituencies, they split the vote — and the ruling party won on a plurality. The parties knew this. They tried to negotiate. But the prisoner's dilemma was structural: any party that stepped back from 71 constituencies lost its national list — its only lifeline. So everyone ran everywhere, the vote split, and the ruling party won supermajorities on around 45–49% of the popular vote for over a decade.</p>
+        <p>The system wasn't just unfair. It was a machine for manufacturing fragmentation.</p>
+      </div>
+    </div>
+
+    <!-- 3. THE SOLUTION -->
+    <h2 id="solution">
+      <span class="section-num">Part 4</span>
+      The idea: coordinating without agreeing on anything
+    </h2>
+
+    <p>The traditional answer to vote-splitting is an opposition coalition. Parties sit down, negotiate, decide which of them stands aside in each constituency, issue a joint platform, shake hands and pretend to like each other. Sometimes it works. More often, it doesn't — because it requires trust between parties that have spent years attacking each other, and it requires voters to accept a compromise candidate they didn't choose.</p>
+
+    <p>But here's the thing: you don't actually need any of that. You don't need the parties to agree. You don't need a joint platform. You don't even need voters to like the same things. You only need one agreement, at the level of individual voters:</p>
+
+    <div class="pullquote">
+      "I don't know who I want to win. But I know I want the current government to lose. And I'm willing to vote for whichever opposition candidate has the best mathematical chance of beating them — if everyone else does the same."
+    </div>
+
+    <p>That's it. No ideology. No compromise. No "setting aside our differences" — because the tool doesn't ask you to have the same values as the person voting next to you. It only asks you to use the same method to decide who to vote for.</p>
+
+    <p>The method is this: a simple algorithm, run on your phone, that takes publicly available information about your constituency and produces a single recommendation — the coordinated candidate. The same inputs always produce the same output. If you run it and your neighbour runs it, you get the same answer. And so does everyone else using the tool, everywhere in the country, all at once.</p>
+
+    <!-- 4. HOW IT WORKS -->
+    <h2 id="how">
+      <span class="section-num">Part 5</span>
+      How it works, step by step
+    </h2>
+
+    <p>The tool needs three pieces of information:</p>
+
+    <p><strong>1. Your constituency number.</strong> This is publicly available — just look it up before election day.</p>
+
+    <p><strong>2. The opposition candidates in your constituency, and an estimate of how popular each one is.</strong> A previous election result or any honest estimate works. The tool doesn't use your exact number directly — it snaps it into a coarse <em>weight bucket</em> on a logarithmic scale (1 · 2 · 3 · 5 · 8 · 12 · 18 · 27 · 40 · 60). This is the trick that makes mass coordination possible: 33%, 35% and 36% all land in the same bucket, so millions of people with slightly different estimates still compute exactly the same result.</p>
+
+    <p><strong>3. A seed number.</strong> This is the key ingredient. The tool uses the opening value of your country's main stock exchange index on the first trading day of the week before the election — normally Monday, or the next trading day if that's a holiday. Why? Because this number is published in every newspaper, announced on every radio station, displayed in every bank branch — it's publicly available to anyone, even without internet access. And crucially, nobody controls it. It can't be manipulated by the people running the tool, or by the government, or by anyone else. The value is <em>rounded to a whole number</em>, so it doesn't matter whether your newspaper prints 45,123.78 and your friend's radio says 45 124 — it's the same seed.</p>
+
+    <div class="example">
+      <div class="example-header">Example · What the calculation looks like</div>
+      <div class="example-body">
+        <p>Say you're in constituency 47. The three main opposition candidates are Anna Bíró (estimated 35% support), Ben O'Hara (25%), and Clara Müller (15%). The stock index opened at 12,847.33 — rounded, the seed is <strong>12847</strong>.</p>
+        <p>First the tool normalizes the names: accents are stripped, everything is uppercased, and all spaces, hyphens and apostrophes are removed — so <strong>ANNABIRO, BENOHARA, CLARAMULLER</strong>. However you type the name, with or without accents, you get the same string. Then the names are sorted by plain character codes (deliberately <em>not</em> by your device's language settings, which differ between phones) and indexed: <strong>1=ANNABIRO, 2=BENOHARA, 3=CLARAMULLER</strong>.</p>
+        <p>The percentages snap to weight buckets: 35% → <strong>40</strong>, 25% → <strong>27</strong>, 15% → <strong>18</strong>. Each weight is a number of lottery tickets: the tool computes that many SHA-256 hashes per candidate — from the constituency number, the candidate's index, a numbered "salt", and the seed. Anna gets 40 tickets (salts 0–39), Ben 27, Clara 18.</p>
+        <p>The largest hash across all tickets wins. Anna is most likely to win — exactly 40/85, about 47% — but Ben and Clara have a real chance too. The result can't be predicted before the index value is known. Once known, anyone with a terminal can verify it: <code>echo -n "47|1|22|12847" | sha256sum</code> — where 1 is Anna's index and 22 is her best salt.</p>
+        <p>Finally, the tool shows a short <strong>input fingerprint</strong> — eight characters, like <code>A3F9C2E1</code>. Compare it with a friend in your constituency: if your codes match, your inputs match, and you'll both get the same recommendation. If they differ, one of you mistyped something — and you find out <em>before</em> election day, not after.</p>
+      </div>
+    </div>
+
+    <div class="algo-box">
+      <span class="c">// Step 1: normalize — strip accents &amp; punctuation, uppercase,</span><br>
+      <span class="c">//         sort by plain character codes, assign 1-based index</span><br>
+      <span class="c">// "Anna Bíró", "anna biro", " Anna  BIRO " → all become ANNABIRO</span><br>
+      <span class="v">ANNABIRO</span>=1 · <span class="v">BENOHARA</span>=2 · <span class="v">CLARAMULLER</span>=3<br>
+      <br>
+      <span class="c">// Step 2: quantize popularity % into a logarithmic weight bucket</span><br>
+      <span class="c">//  %:      1 | 2 | 3 | 4–6 | 7–9 | 10–14 | 15–22 | 23–32 | 33–48 | 49+</span><br>
+      <span class="c">//  weight: 1 | 2 | 3 |  5  |  8  |  12   |  18   |  27   |  40   |  60</span><br>
+      <br>
+      <span class="c">// Step 3: the hash lottery — weight = number of tickets</span><br>
+      <span class="k">winner</span> = <span class="v">max</span>(<br>
+      &nbsp;&nbsp;SHA-256( <span class="v">constituency</span> | <span class="v">name_index</span> | <span class="v">salt</span> | <span class="v">seed</span> )<br>
+      &nbsp;&nbsp;<span class="c">// for each candidate, salt = 0 … weight−1; seed = rounded index value</span><br>
+      )<br>
+      <br>
+      <span class="c">// Step 4: display the mapping + an 8-char input fingerprint</span><br>
+      <span class="c">// so anyone can verify, and any two people can cross-check inputs:</span><br>
+      <span class="c">// echo -n "CONSTITUENCY|NAME_INDEX|BEST_SALT|SEED" | sha256sum</span>
+    </div>
+
+    <p>The whole thing runs offline, in a single HTML file that fits on a USB drive. No server, no account, no internet connection required. It works on any phone browser. And because the algorithm is open and standard, anyone can reproduce the result independently — which means no one needs to trust the tool itself.</p>
+
+    <!-- 5. PROPERTIES -->
+    <h2 id="properties">
+      <span class="section-num">Part 6</span>
+      Eight reasons this is different from everything before it
+    </h2>
+
+    <ul class="prop-list">
+      <li>
+        <span class="prop-icon">🤝</span>
+        <div class="prop-text">
+          <strong>No ideology required</strong>
+          <p>Traditional coalitions ask parties and voters to share a platform. This tool asks for nothing of the sort. You can disagree with everyone on the ballot and still use it. The only shared premise is: "the current situation is worse than any alternative." That's a much lower bar — and a much more durable one.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prop-icon">⚖️</span>
+        <div class="prop-text">
+          <strong>Peaceful, lawful, and constitutionally unassailable</strong>
+          <p>This is not a protest, a boycott, or a disruption of any kind. It's a more careful use of the vote you already have, inside the existing electoral system, using its own rules. There is nothing for authorities to ban — it's just people deciding how to vote. Unlike every other form of political pressure, it cannot be delegitimised, criminalised, or absorbed. It is the system working as intended — just more accurately than its architects expected.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prop-icon">💡</span>
+        <div class="prop-text">
+          <strong>Self-activating: it spreads when needed, lies dormant when not</strong>
+          <p>The tool doesn't need a campaign behind it. It spreads when people are genuinely dissatisfied and looking for a way out. When the government is tolerable, nobody bothers. When it isn't, people find it and share it. The pain is the engine — which also means it can't be deployed cynically or artificially.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prop-icon">🔄</span>
+        <div class="prop-text">
+          <strong>Self-correcting: it works against anyone who abuses power</strong>
+          <p>If the coalition that wins through this method eventually becomes the new entrenched minority government — complacent, self-serving, deaf to voters — then the tool can be turned against them too. It has no loyalty to any side. It coordinates against whoever holds power against the wishes of the majority. This is not a tool for the left or the right. It's a tool for the outvoted.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prop-icon">🎲</span>
+        <div class="prop-text">
+          <strong>Fair to smaller parties: weighted randomness, not just winner-takes-all</strong>
+          <p>The algorithm doesn't automatically pick the most popular opposition candidate. Each candidate's chance of being selected is exactly proportional to their weight bucket — more popular candidates get more lottery tickets, but smaller parties still have a real shot. This prevents the tool from simply entrenching the largest opposition party and gives genuinely pluralistic outcomes over time.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prop-icon">🔍</span>
+        <div class="prop-text">
+          <strong>Verifiable without trusting us</strong>
+          <p>The calculation uses SHA-256 — one of the most widely used cryptographic standards in the world. Anyone with a laptop can reproduce the result in seconds. If a different version of this tool gives a different answer for the same inputs, it's provably tampered with. And the built-in input fingerprint — a short eight-character code — lets any two people confirm in seconds that they entered identical data, so typos surface before election day. You never have to trust the tool itself — only the maths.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prop-icon">📵</span>
+        <div class="prop-text">
+          <strong>Offline, untraceable, uncensorable</strong>
+          <p>The tool is a single file. It needs no internet connection, no server, no account. It can be shared over Bluetooth, copied onto a USB drive, distributed as a QR code, passed from phone to phone. There is no central point that can be shut down, no database of users that can be seized, no traffic that can be monitored. It is, by design, ungovernable.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prop-icon">📊</span>
+        <div class="prop-text">
+          <strong>Statistically robust: doesn't need everyone, just enough</strong>
+          <p>The tool doesn't require universal adoption. It only needs enough people in each constituency to shift the balance. Once a critical mass coordinates, the statistical outcome changes — and others, seeing the momentum, tend to follow. You don't need to convince the whole crowd to turn. You just need to start the turn.</p>
+        </div>
+      </li>
+    </ul>
+
+    <!-- 6. THE DEEPER PICTURE -->
+    <h2 id="deeper">
+      <span class="section-num">Part 7</span>
+      The deeper picture: a self-correcting democratic tool
+    </h2>
+
+    <p>Let's zoom out for a moment and look at what this tool actually is, in the broadest sense.</p>
+
+    <p>FPTP systems have a well-documented failure mode: they produce stable governments from fragmented opposition. This is often described as a feature — "strong, decisive government" — and in its early stages, it can be. But stability and legitimacy are not the same thing. A government that wins 35% of votes and holds 60% of parliamentary seats is stable. It is not, in any meaningful sense, the choice of the people.</p>
+
+    <p>Over time, the rational response of such a government is to protect its position. The tools available to it — boundary changes, media regulation, party funding rules, judicial appointments — are all individually defensible. Together, they form a slow-moving but extremely effective machine for making democratic alternation harder with each passing cycle. The process is gradual enough that it rarely triggers the alarm bells associated with authoritarian takeovers. By the time most people notice, the ratchet has already turned several clicks.</p>
+
+    <div class="pullquote">
+      This tool is a single, narrow intervention at the precise point where the ratchet catches: the moment of coordination failure that FPTP exploits. It doesn't need to fix the whole system. It just needs to unlock that one moment — repeatedly, whenever it's needed.
+    </div>
+
+    <p>What makes it genuinely unusual is the combination of properties it has all at once. It requires no organisation. It has no leaders who can be arrested or discredited. It has no funding that can be cut off. It asks voters to give up nothing — not their values, not their preferred party, not their identity. It only asks them to make one tactical decision, using a shared, verifiable method, on a single day.</p>
+
+    <p>And then — this is the part worth sitting with — if it works, and a new government takes power, and that government eventually disappoints, the same tool is still there. Still working. Still pointing at whoever holds power against the wishes of the majority. The coordinated candidate changes. The method does not.</p>
+
+    <div class="highlight">
+      <strong>In short</strong>
+      The tool is not pro-opposition. It is not anti-government. It is pro-majority. It exists to ensure that the largest group of people — even if they agree on nothing except their dissatisfaction — can make their weight felt in a system designed to divide and discount them.
+    </div>
+
+    <p>Traditional opposition coalitions ask the question: <em>"Can we agree on what we want?"</em> This tool asks a different question entirely: <em>"Can we agree on a method for deciding who to vote for, even if we agree on nothing else?"</em></p>
+
+    <p>That is a much easier question. And the answer, it turns out, is yes.</p>
+
+  </div><!-- end body-text -->
+
+  <div class="cta">
+    <div class="cta-tag">Open · Offline · Verifiable</div>
+    <h3>Ready to try it?</h3>
+    <p>One HTML file. No server, no account, no internet needed. Download it, share it, check the maths yourself.</p>
+    <a href="#tool" class="cta-btn">Open the tool →</a>
+    <div class="compat-warning" role="status">JavaScript is disabled, blocked, or has not passed its self-test. The calculator requires JavaScript. Open this file in a full web browser with JavaScript enabled, rather than a file or attachment preview. If this message remains, the calculator is unavailable in this viewer.</div>
+  </div>
+
+</div><!-- end page -->
+
+</main><script>
+// ─── SHA-256 (pure JavaScript, no external dependency) ──────────────────────────
+async function sha256(message) {
+  const bytes = new TextEncoder().encode(message);
+  const n = Math.ceil((bytes.length + 9) / 64) * 64;
+  const data = new Uint8Array(n); data.set(bytes); data[bytes.length] = 128;
+  const dv = new DataView(data.buffer);
+  dv.setUint32(n-8, Math.floor(bytes.length / 0x20000000));
+  dv.setUint32(n-4, (bytes.length * 8) >>> 0);
+  const k = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const r = (x,s) => (x >>> s) | (x << (32-s));
+  const w = new Uint32Array(64);
+  for(let off=0;off<n;off+=64){
+    for(let i=0;i<16;i++) w[i]=dv.getUint32(off+4*i);
+    for(let i=16;i<64;i++){let x=w[i-15],y=w[i-2];w[i]=w[i-16]+(r(x,7)^r(x,18)^(x>>>3))+w[i-7]+(r(y,17)^r(y,19)^(y>>>10));}
+    let [a,b,c,d,e,f,g,j]=h;
+    for(let i=0;i<64;i++){
+      let t1=(j+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+k[i]+w[i])>>>0;
+      let t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))>>>0;
+      j=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    [a,b,c,d,e,f,g,j].forEach((v,i)=>h[i]=(h[i]+v)>>>0);
+  }
+  return h.map(v=>v.toString(16).padStart(8,'0')).join('');
+}
+
+function hexToBigInt(hex) {
+  return BigInt('0x' + hex);
+}
+
+// ─── HTML escaping (defence against broken/abusive candidate names) ────────
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// ─── Name normalization ────────────────────────────────────────────────────
+// Goal: any reasonable spelling of the same name produces the same string,
+// identically on every device, browser and locale.
+//
+//   1. Unicode NFD decomposition + strip combining diacritics (Á→A, ő→o, ç→c)
+//   2. Explicit map for letters that do not decompose (Ł, Ø, Đ, ß, Æ, Œ, Þ…)
+//   3. Uppercase
+//   4. Strip EVERYTHING that is not A–Z or 0–9 (spaces, hyphens, apostrophes, dots)
+//
+// "Gergely Karácsony", "karacsony gergely"? No — word order is preserved,
+// only characters are normalized: "O'Brien-Smith" → "OBRIENSMITH".
+// For non-Latin scripts, the convention is: use the official Latin
+// transliteration as printed on the ballot paper.
+const CHAR_MAP = {
+  'Ł':'L','ł':'l','Đ':'D','đ':'d','Ø':'O','ø':'o',
+  'ß':'ss','ẞ':'SS','Æ':'AE','æ':'ae','Œ':'OE','œ':'oe',
+  'Þ':'TH','þ':'th','Ð':'D','ð':'d','Ŋ':'N','ŋ':'n',
+  'Ħ':'H','ħ':'h','Ŧ':'T','ŧ':'t','ı':'i','İ':'I'
+};
+
+function normalizeName(name) {
+  let s = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  s = s.split('').map(c => CHAR_MAP[c] !== undefined ? CHAR_MAP[c] : c).join('');
+  s = s.toUpperCase();
+  s = s.replace(/[^A-Z0-9]/g, '');
+  return s;
+}
+
+// ─── Deterministic ordering ────────────────────────────────────────────────
+// Plain code-point comparison on the normalized (A–Z0–9) strings.
+// NEVER use localeCompare here: its result depends on the browser's locale
+// and ICU version, which silently fragments coordination across devices.
+// Ties (identical normalized names) are broken by official ballot number.
+function compareCandidates(a, b) {
+  if (a.norm < b.norm) return -1;
+  if (a.norm > b.norm) return 1;
+  return (a.ballot || 0) - (b.ballot || 0);
+}
+
+// ─── Popularity quantization (logarithmic codebook) ────────────────────────
+// People enter their honest percentage estimate; the tool snaps it to a
+// geometric codebook. Win probability depends only on weight RATIOS, so the
+// quantization error is uniform on the relative scale (μ-law companding) —
+// and most independent estimates of the same party land in the SAME bucket,
+// which is what makes the input fingerprint comparable between people.
+//
+//   codebook: 1, 2, 3, 5, 8, 12, 18, 27, 40, 60
+//   bucket boundaries are the geometric means of neighbours, precomputed
+//   as integer thresholds so the mapping is exact on every device:
+//
+//   %:       1 | 2 | 3 | 4–6 | 7–9 | 10–14 | 15–22 | 23–32 | 33–48 | 49–100
+//   weight:  1 | 2 | 3 |  5  |  8  |  12   |  18   |  27   |  40   |  60
+//
+// Each candidate's bucket depends ONLY on their own percentage — a dispute
+// about one party never shifts anyone else's weight.
+function quantizeWeight(pct) {
+  if (pct <= 1) return 1;
+  if (pct <= 2) return 2;
+  if (pct <= 3) return 3;
+  if (pct <= 6) return 5;
+  if (pct <= 9) return 8;
+  if (pct <= 14) return 12;
+  if (pct <= 22) return 18;
+  if (pct <= 32) return 27;
+  if (pct <= 48) return 40;
+  return 60;
+}
+
+// ─── Seed canonicalization ─────────────────────────────────────────────────
+// Different sources publish the same index value with different formatting:
+// "45123.78", "45 123,78", "45,123.78", "45124". All of these must map to
+// the same canonical integer. Rule:
+//   - strip spaces and apostrophes (thousands separators)
+//   - if both '.' and ',' occur, the LAST one is the decimal separator
+//   - if only one occurs and it is followed by exactly 1–2 digits at the end,
+//     it is a decimal separator; otherwise a thousands separator
+//   - parse, then round to the nearest whole number
+// Returns null if unparseable.
+function canonicalSeed(raw) {
+  let s = raw.trim().replace(/[\s'’]/g, '');
+  if (!s) return null;
+  const lastDot = s.lastIndexOf('.');
+  const lastComma = s.lastIndexOf(',');
+  if (lastDot !== -1 && lastComma !== -1) {
+    if (lastDot > lastComma) {
+      s = s.replace(/,/g, '');                       // 45,123.78 → 45123.78
+    } else {
+      s = s.replace(/\./g, '').replace(',', '.');    // 45.123,78 → 45123.78
+    }
+  } else if (lastComma !== -1) {
+    const frac = s.length - lastComma - 1;
+    s = (frac >= 1 && frac <= 2 && s.indexOf(',') === lastComma)
+      ? s.replace(',', '.')                          // 45123,78 → 45123.78
+      : s.replace(/,/g, '');                         // 45,123 / 1,234,567 → digits
+  } else if (lastDot !== -1) {
+    const frac = s.length - lastDot - 1;
+    if (!(frac >= 1 && frac <= 2 && s.indexOf('.') === lastDot)) {
+      s = s.replace(/\./g, '');                      // 45.123 (thousands) → 45123
+    }
+  }
+  const num = parseFloat(s);
+  if (!isFinite(num)) return null;
+  return Math.round(num);
+}
+
+// ─── Candidate UI ──────────────────────────────────────────────────────────
+let candidateCount = 0;
+
+function addCandidate(name = '', pct = '') {
+  candidateCount++;
+  const id = 'c' + candidateCount;
+  const div = document.createElement('div');
+  div.className = 'candidate-row';
+  div.id = 'row_' + id;
+
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.className = 'name-input';
+  nameInput.id = 'name_' + id;
+  nameInput.placeholder = 'Candidate name';
+  nameInput.value = name;                 // set as property: quote-safe
+
+  const pctInput = document.createElement('input');
+  pctInput.type = 'number';
+  pctInput.className = 'pct-input';
+  pctInput.id = 'pct_' + id;
+  pctInput.placeholder = '%';
+  pctInput.min = '1';
+  pctInput.max = '100';
+  pctInput.step = '1';
+  if (pct) pctInput.value = String(pct);
+
+  const bucketSpan = document.createElement('span');
+  bucketSpan.className = 'bucket-display';
+  bucketSpan.id = 'bucket_' + id;
+
+  const updateBucket = () => {
+    const p = parseInt(pctInput.value);
+    bucketSpan.textContent = (p >= 1 && p <= 100) ? '→' + quantizeWeight(p) : '';
+  };
+  pctInput.addEventListener('input', updateBucket);
+  updateBucket();
+
+  const ballotInput = document.createElement('input');
+  ballotInput.type = 'number';
+  ballotInput.className = 'ballot-input';
+  ballotInput.id = 'ballot_' + id;
+  ballotInput.placeholder = '–';
+  ballotInput.min = '1';
+
+  const delBtn = document.createElement('button');
+  delBtn.textContent = '×';
+  delBtn.onclick = () => removeCandidate('row_' + id);
+
+  div.append(nameInput, pctInput, bucketSpan, ballotInput, delBtn);
+  document.getElementById('candidates-list').appendChild(div);
+}
+
+function removeCandidate(rowId) {
+  const el = document.getElementById(rowId);
+  if (el) el.remove();
+}
+
+function getCandidates() {
+  const rows = document.querySelectorAll('.candidate-row');
+  const result = [];
+  rows.forEach(row => {
+    const idSuffix = row.id.replace('row_', '');
+    const name = document.getElementById('name_' + idSuffix).value.trim();
+    const pct = parseInt(document.getElementById('pct_' + idSuffix).value) || 0;
+    const ballotRaw = document.getElementById('ballot_' + idSuffix).value.trim();
+    const ballot = ballotRaw ? parseInt(ballotRaw) : null;
+    if (name && pct >= 1 && pct <= 100) {
+      result.push({ name, pct, weight: quantizeWeight(pct), ballot });
+    }
+  });
+  return result;
+}
+
+function randomLotto() {
+  document.getElementById('lotto').value = String(Math.floor(Math.random() * 90000) + 10000);
+}
+
+function showError(msg) {
+  const box = document.getElementById('error-box');
+  box.innerHTML = msg;
+  box.style.display = 'block';
+}
+
+function clearError() {
+  const box = document.getElementById('error-box');
+  box.style.display = 'none';
+  box.innerHTML = '';
+}
+
+// ─── MAIN ALGORITHM ─────────────────────────────────────────────────────────
+//
+//   winner = max over all candidates and salts of
+//            SHA-256( constituency | name_index | salt | seed )
+//   where salt ∈ [0, weight) and seed is the canonical integer.
+//
+//   Step 1: normalize names (see normalizeName) and sort by plain
+//           code-point order; ties broken by official ballot number.
+//           Assign 1-based indices in this order.
+//   Step 2: each candidate computes [weight] hashes; keep the maximum.
+//   Step 3: the candidate holding the globally largest hash wins.
+//           P(candidate wins) = weight / total_weight — exactly proportional.
+//   Step 4: display the name→index mapping, the winning input string and
+//           an input fingerprint so anyone can verify and cross-check.
+
+async function calculate() {
+  clearError();
+  const korzetkod = document.getElementById('korzetkod').value.trim();
+  const lottoRaw = document.getElementById('lotto').value;
+  const rawCandidates = getCandidates();
+
+  if (!korzetkod) { showError('Please enter the constituency number.'); return; }
+  const seed = canonicalSeed(lottoRaw);
+  if (seed === null) { showError('The seed value could not be parsed as a number.'); return; }
+  if (rawCandidates.length < 2) { showError('At least 2 candidates are required.'); return; }
+
+  // Step 1: normalize, detect collisions, sort deterministically
+  const cands = rawCandidates.map(c => ({ ...c, norm: normalizeName(c.name) }));
+
+  const empty = cands.filter(c => !c.norm);
+  if (empty.length > 0) {
+    showError('A candidate name became empty after normalization (it contains no letters or digits). Please fix it.');
+    return;
+  }
+
+  const byNorm = {};
+  cands.forEach(c => { (byNorm[c.norm] = byNorm[c.norm] || []).push(c); });
+  for (const norm in byNorm) {
+    const group = byNorm[norm];
+    if (group.length > 1) {
+      const missing = group.filter(c => c.ballot === null);
+      if (missing.length > 0) {
+        showError(
+          'Name collision: <code>' + escapeHtml(norm) + '</code> — ' +
+          group.map(c => escapeHtml(c.name)).join(', ') +
+          ' normalize to the same string.<br>' +
+          'Enter each colliding candidate\'s official <strong>ballot paper position number</strong> ' +
+          'in the Ballot # column, then calculate again.'
+        );
+        return;
+      }
+      const ballots = group.map(c => c.ballot);
+      if (new Set(ballots).size !== ballots.length) {
+        showError('Colliding candidates must have different ballot numbers.');
+        return;
+      }
+    }
+  }
+
+  const btn = document.getElementById('calc-btn');
+  btn.textContent = '⏳ Calculating...';
+  btn.disabled = true;
+
+  const sorted = [...cands].sort(compareCandidates);
+  const indexed = sorted.map((cand, i) => ({ ...cand, nameIndex: i + 1 }));
+
+  // Step 2: each candidate's best hash
+  const results = [];
+  for (const cand of indexed) {
+    let maxHash = '';
+    let maxHashBig = BigInt(-1);
+    let bestSalt = 0;
+    for (let i = 0; i < cand.weight; i++) {
+      const input = `${korzetkod}|${cand.nameIndex}|${i}|${seed}`;
+      const h = await sha256(input);
+      const hBig = hexToBigInt(h);
+      if (hBig > maxHashBig) {
+        maxHashBig = hBig;
+        maxHash = h;
+        bestSalt = i;
+      }
+    }
+    results.push({ ...cand, maxHash, maxHashBig, bestSalt });
+  }
+
+  // Step 3: winner = globally largest hash
+  results.sort((a, b) => (a.maxHashBig > b.maxHashBig ? -1 : 1));
+  const winner = results[0];
+
+  document.getElementById('winner-name').textContent = winner.name;
+  document.getElementById('winner-hash').textContent = 'Hash: ' + winner.maxHash;
+
+  // Input fingerprint: hash of the full canonical input set, first 8 hex chars.
+  // Lets two people confirm in seconds that they entered identical data.
+  const fpParts = indexed.map(c =>
+    c.norm + '=' + c.weight + (c.ballot !== null ? '#' + c.ballot : ''));
+  const fpInput = 'FP1|' + korzetkod + '|' + seed + '|' + fpParts.join('|');
+  const fingerprint = (await sha256(fpInput)).substring(0, 8).toUpperCase();
+  document.getElementById('fingerprint').textContent = fingerprint;
+
+  // Ranking table
+  const tbody = document.getElementById('ranking-body');
+  tbody.innerHTML = '';
+  const maxVal = winner.maxHashBig;
+  results.forEach((r, idx) => {
+    const ratio = Number((r.maxHashBig * BigInt(100)) / maxVal);
+    const tr = document.createElement('tr');
+    if (idx === 0) tr.className = 'winner';
+    tr.innerHTML = `
+      <td class="rank-num">${idx === 0 ? '★' : idx + 1}</td>
+      <td>
+        <div>${escapeHtml(r.name)} <span style="color:var(--muted);font-size:0.65rem;">(index: ${r.nameIndex})</span></div>
+        <div style="color:var(--muted);font-size:0.65rem;">popularity: ${r.pct}% → weight: ${r.weight} · best salt: ${r.bestSalt}</div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:${ratio}%"></div></div>
+      </td>
+      <td class="hash-val">${r.maxHash.substring(0, 16)}…</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Step 4: verification block
+  const nameMap = [...results]
+    .sort((a, b) => a.nameIndex - b.nameIndex)
+    .map(r => r.nameIndex + '=' + escapeHtml(r.norm) + '(w' + r.weight + ')' +
+              (r.ballot !== null ? '(#' + r.ballot + ')' : ''))
+    .join(' · ');
+  const verifyInput = `${korzetkod}|${winner.nameIndex}|${winner.bestSalt}|${seed}`;
+  document.getElementById('verify-info').innerHTML = `
+    <strong style="color:var(--accent2)">Verification (anyone can check this):</strong><br><br>
+    <strong style="color:var(--text)">Name → index mapping (code-point order, ties by ballot #):</strong><br>
+    <code>${nameMap}</code><br>
+    <span style="color:var(--muted)">Weight codebook: % 1|2|3|4–6|7–9|10–14|15–22|23–32|33–48|49+ →
+    weight 1|2|3|5|8|12|18|27|40|60</span><br><br>
+    Constituency: <code>${escapeHtml(korzetkod)}</code> ·
+    Canonical seed (rounded): <code>${seed}</code><br>
+    Winner index: <code>${winner.nameIndex}</code> → <strong>${escapeHtml(winner.name)}</strong><br>
+    Winning input string: <code>${escapeHtml(verifyInput)}</code><br>
+    SHA-256: <code>${winner.maxHash}</code><br>
+    Input fingerprint: <code>${fingerprint}</code><br><br>
+    <span style="color:var(--muted)">
+    Terminal: <code>echo -n "${escapeHtml(verifyInput)}" | sha256sum</code><br>
+    The name→index mapping and the fingerprint must match for the result to be valid.
+    </span>
+  `;
+
+  btn.textContent = '▶ Calculate';
+  btn.disabled = false;
+
+  document.getElementById('input-section').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function reset() {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('input-section').style.display = 'block';
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────────
+addCandidate('Opposition A', 35);
+addCandidate('Opposition B', 28);
+addCandidate('Opposition C', 15);
+
+
+// ─── v3.2 compatibility and known-answer self-test ──────────────────────────
+// The warning is visible by default, even if inline JavaScript never runs.
+// Only enable calculation after the original initialization and checks pass.
+(async function compatibilitySelfTest() {
+  try {
+    const vectors = [["", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"], ["abc", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"], ["Árvíztűrő tükörfúrógép", "e97fec1a60c062760e78b47037ac4bf542343a1c295aab5b30f5b48030eb88dd"], ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f"]];
+    for (const pair of vectors) {
+      if (await sha256(pair[0]) !== pair[1]) {
+        throw new Error('SHA-256 known-answer test failed');
+      }
+    }
+    if (hexToBigInt('ff') !== BigInt(255) ||
+        normalizeName('Árvíztűrő') !== 'ARVIZTURO' ||
+        canonicalSeed('45 123,78') !== 45124 ||
+        quantizeWeight(35) !== 40 ||
+        document.querySelectorAll('.candidate-row').length !== 3) {
+      throw new Error('Calculator compatibility test failed');
+    }
+    document.getElementById('calc-btn').disabled = false;
+    document.documentElement.classList.add('js-ready');
+  } catch (err) {
+    const warnings = document.querySelectorAll('.compat-warning');
+    for (let i = 0; i < warnings.length; i++) {
+      warnings[i].textContent = 'The JavaScript compatibility or SHA-256 self-test failed. Calculation is disabled to avoid invalid results. Try opening this file in another full web browser.';
+    }
+  }
+})();
+</script></body></html>
